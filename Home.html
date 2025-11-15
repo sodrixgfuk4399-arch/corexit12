@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoreX Gaming Shop</title>
+
+  <!-- ตามที่คุณเขียนไว้เดิม (ไม่ได้เปลี่ยน) -->
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <script src="../js/jquery.min.js"></script>
+  <script src="../js/popper.min.js"></script>
+  <script src="../js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="/Home.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    $(function () {
+      var idx = $(this).find('.active').index();
+
+      $('#bsCarousel').on('slide.bs.carousel', function (e) {
+        idx = $(e.relatedTarget).index();
+      })
+    });
+  </script>
+</head>
+
+<body>
+  <header>
+    <img src="/IMG/LOGO/Logo.png" alt="CoreX Logo">
+    <!-- ค้นหา -->
+    <form class="search-bar" action="search.html" method="get">
+      <input type="text" name="keyword" placeholder="ค้นหาสินค้า...">
+    </form>
+    <!-- ค้นหา -->
+
+    <!-- Enhanced Shopping Cart -->
+    <div class="cart-container">
+      <div class="cart-icon" onclick="toggleCart()">
+        🛒
+        <span class="cart-badge" id="cartBadge">0</span>
+      </div>
+
+      <!-- Cart Dropdown -->
+      <div class="cart-dropdown" id="cartDropdown">
+        <div class="cart-header">
+          <h3><i class="fas fa-shopping-cart"></i> ตะกร้าสินค้า</h3>
+          <button class="cart-close" onclick="closeCart()">&times;</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+          <div class="empty-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <p>ตะกร้าสินค้าว่างเปล่า</p>
+            <p style="font-size: 14px; color: #999;">เพิ่มสินค้าเพื่อเริ่มซื้อของ</p>
+          </div>
+        </div>
+
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+          <div class="cart-total">
+            <span>ยอดรวม:</span>
+            <span id="cartTotal">฿0</span>
+          </div>
+          <a href="/Buy.html">
+            <button class="checkout-btn" onclick="checkout()">สั่งซื้อสินค้า</button>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    </div>
+    <div class="user-auth-links">
+      <a href="#" class="login-btn-header" onclick="event.preventDefault(); openModal('login')">
+        <button class="circle-btn"><i class="fa-solid fa-right-left"></i>👤</button>
+      </a>
+    </div>
+  </header>
+  <br>
+
+  <!-- แก้แค่โครงสร้าง: เอา sidebar เข้ามาใน .container เดียวกับ .content -->
+  <div class="container">
+    <!-- Sidebar (คงเนื้อหาเดิมทั้งหมด ไม่เปลี่ยน) -->
+    <aside class="sidebar">
+      <h3>หมวดหมู่สินค้า</h3>
+
+
+      <div class="dropdown">
+        <button class="dropbtn">MOUSE <span class="arrow">▶</span></button>
+        <div class="dropdown-content">
+          <div class="dropdown-header">
+            <h4>MOUSE</h4>
+          </div>
+          <div class="dropdown-columns">
+            <div class="column">
+              <h5>LOGITECH</h5>
+              <a href="/MOUSE1(MN).html">MX ANYWHERE 3S (PALE GRAY)</a>
+            </div>
+
+            <div class="column">
+              <h5>RAZER</h5>
+              <a href="/Mouse2(MN).html">MOUSE RAZER MAMBA ELITE</a>
+            </div>
+
+            <div class="column">
+              <h5>Onikuma </h5>
+              <a href="/Mouse4(MN).html">Onikuma Gaming Mouse Mizu Wireless Black </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropbtn">KEYBOARD <span class="arrow">▶</span></button>
+        <div class="dropdown-content">
+          <div class="dropdown-header">
+            <h4>KEYBOARD</h4>
+          </div>
+          <div class="dropdown-columns">
+            <div class="column">
+              <h5>AULA</h5>
+              <a href="/Keyboard1(MN).html">SMOKY CLOUD MAGNETIC SWITCH</a>
+
+            </div>
+            <div class="column">
+              <h5>ONIKUMA</h5>
+              <a href="/Keyboard2(MN).html">OUTEMU BLUE SWITCH</a>
+
+            </div>
+            <div class="column">
+              <h5>RAZER</h5>
+              <a href="/Keyboard3(MN).html">Membrane Switch Connectivity WIRED</a>
+
+            </div>
+            <div class="column">
+              <h5>LOGITECH</h5>
+              <a href="/Keyboard4(MN).html">TACTILE MECH-DOME Connectivity</a>
+
+            </div>
+            <div class="column">
+              <h5>Neolution</h5>
+              <a href="/Keyboard5(MN).html">E-spoort Galactus</a>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropbtn">HEADSET<span class="arrow">▶</span></button>
+        <div class="dropdown-content">
+          <div class="dropdown-header">
+            <h4>HEADSET</h4>
+          </div>
+          <div class="dropdown-columns">
+            <div class="column">
+              <h5>RAZER </h5>
+              <a href="/Headset1(MN).html"> BLACKSHARK V2 X (GREEN)</a>
+
+            </div>
+            <div class="column">
+              <h5>Onikuma</h5>
+              <a href="/Headset3(MN).html">ONIKUMA X88 - BLACK</a>
+
+            </div>
+            <div class="column">
+              <h5>JBL </h5>
+              <a href="/Headset4(MN).html">JBL QUANTUM 200 (BLACK)</a>
+
+            </div>
+            <div class="column">
+              <h5>ASUS</h5>
+              <a href="/Headset5(MN).html">ASUS ROG FUSION II 500</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropbtn">PLAYSTATION<span class="arrow">▶</span></button>
+        <div class="dropdown-content">
+          <div class="dropdown-header">
+            <h4>PLAYSTATION</h4>
+          </div>
+          <div class="dropdown-columns">
+            <div class="column">
+              <h5>PLAYSTATION </h5>
+              <a href="/Playstation5(MN).html">PLAYSTATION 5 </a>
+
+            </div>
+            <div class="column">
+              <h5>Game Disc</h5>
+              <a href="/Game Disc1(MN).html">PS5 : Dragon Ball Sparking Zero</a>
+              <a href="/Game Disc2(MN).html">PS5 : Marvels Spider-Man 2 </a>
+              <a href="/Game Disc3(MN).html">PS5 : Gran Turismo 7 STD</a>
+              <a href="/Game Disc4(MN).html">PS5 : Death Stranding 2 On the Beach</a>
+              <div>
+
+                <a href="/Game Disc6(MN).html">PS5 : PS5 : Ninja Gaiden 2</a>
+                <a href="/Game Disc7(MN).html">PS5 : God of War Ragnarok Standard</a>
+                <a href="/Game Disc8(MN).html">PS4 : Final Fantasy 7 </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropbtn">GAMING ACCESSORIES CHAIRS & DESK<span class="arrow">▶</span></button>
+        <div class="dropdown-content">
+          <div class="dropdown-header">
+            <h4>CHAIRS & DESK & GAMING ACCESSORIES</h4>
+          </div>
+          <div class="dropdown-columns">
+            <!-- จอย -->
+            <div class="column">
+              <h4>controller</h4>
+              <hr>
+              <div class="column">
+                <h5>RAZER</h5>
+                <a href="/controller2(MN).html">RAZER WOLVERINE V3 PRO XBOX - WHITE</a>
+              </div>
+
+              <div class="column">
+                <h5>SONY</h5>
+                <a href="/controller3(MN).html">SONY DUALSENSE - WHITE</a>
+              </div>
+
+              <div class="column">
+                <h5>MICROSOFT XBOX</h5>
+                <a href="/controller4(MN).html">MICROSOFT XBOX CONTROLLER SERIES WLC (BLACK)</a>
+              </div>
+            </div>
+
+            <!-- โต๊ะ -->
+            <div class="column">
+              <h4>Table</h4>
+              <hr>
+              <div class="column">
+                <h5>COUGAR</h5>
+                <a href="/Gaming Desk2(MN).html">COUGAR E-DEIMUS 120 RGB</a>
+              </div>
+
+              <div class="column">
+                <h5>ERGOPIXEL</h5>
+                <a href="/Gaming Desk3(MN).html">ERGOPIXEL ALTURA VALORE ADJUSTABLE 1.4M 140X60</a>
+              </div>
+
+              <div class="column">
+                <h5>ANDA</h5>
+                <a href="/Gaming Desk4(MN).html">ANDA SEAT TERMINATOR RGB Gaming Atmosphere</a>
+              </div>
+            </div>
+
+            <!-- เก้าอี้ -->
+            <div class="column">
+              <h4>seat</h4>
+              <hr>
+              <div class="column">
+                <h5>ANDA</h5>
+                <a href="/seat1(MN).html">ANDA SEAT PHANTOM 3 SERIES</a>
+              </div>
+              <div class="column">
+                <h5>EGA</h5>
+                <a href="/seat2(MN).html">EGA TYPE G3 GAMING</a>
+              </div>
+
+              <div class="column">
+                <h5>COUGAR</h5>
+                <a href="/seat3(MN).html">COUGAR ARGO ONE BLACK-ORANGE</a>
+
+              </div>
+            </div>
+          </div>
+        </div>
+    </aside>
+
+
+    <!-- Content (Banner + เนื้อหาอื่น ๆ) -->
+    <div class="content">
+      <!-- Banner -->
+      <div id="bsCarousel" class="carousel slide" data-ride="carousel">
+        <!-- จุดบอกตำแหน่ง (วงกลมเล็กๆ ข้างล่าง) -->
+        <ol class="carousel-indicators">
+          <li data-target="#bsCarousel" data-slide-to="0" class="active"></li>
+          <li data-target="#bsCarousel" data-slide-to="1"></li>
+          <li data-target="#bsCarousel" data-slide-to="2"></li>
+        </ol>
+
+        <!-- เนื้อหา Carousel -->
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img class="banner" src="/IMG/Banner/banner.jpg" alt="First slide" height="350px" width="1635px">
+          </div>
+          <div class="carousel-item">
+            <img class="banner" src="/IMG/Banner/3.png" alt="Second slide" height="350px" width="1635px">
+          </div>
+          <div class="carousel-item">
+            <img class="banner" src="/IMG/Banner/2.png" alt="Third slide" height="350px" width="1635px">
+          </div>
+        </div>
+
+        <!-- ปุ่มเลื่อนซ้าย/ขวา -->
+        <a class="carousel-control-prev" href="#bsCarousel" role="button" data-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next" href="#bsCarousel" role="button" data-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="sr-only">Next</span>
+        </a>
+      </div>
+
+      <br><br> <!--ช่องข้อมูลสินค้าาาาาาาาา-->
+
+      <!-- Product Container -->
+      <div class="product-container">
+        <!-- การ์ดที่ 1 -->
+
+        <a href="/Playstation5(MN).html" class="product-card">
+          <img src="/IMG/PLAYSTATION/Play5/Playstation.jpg" alt="Playstation 5">
+          <h4 class="product-title">Playstation 5</h4>
+          <div>
+            <span class="price">฿18,690</span>
+          </div>
+        </a>
+        <!-- การ์ดที่ 2 -->
+        <a href="/controller3(MN).html" class="product-card">
+          <img src="/IMG/GAMING ACCESSORIES  CHAIRS & DESK/controller/SONY/SONY DUALSENSE - WHITE.jpg"
+            alt="SONY DUALSENSE">
+          <h4 class="product-title">SONY DUALSENSE</h4>
+          <div>
+            <span class="price">฿2,590</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 3 -->
+        <a href="/Game Disc2(MN).html" class="product-card">
+          <img src="/IMG/PLAYSTATION/Game/Marvels Spider-Man 2 Standard.jpg" alt="Marvels Spider-Man 2 Standard">
+          <h4 class="product-title">Marvels Spider-Man 2 Standard (ภาษาไทย)</h4>
+          <div>
+            <span class="price">฿2,290</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 4 -->
+        <a href="/Game Disc3(MN).html" class="product-card">
+          <img src="/IMG/PLAYSTATION/Game/Gran Turismo 7 STD.jpg" alt="Gran Turismo 7 STD">
+          <h4 class="product-title">Gran Turismo 7 STD (ภาษาไทย)</h4>
+          <div>
+            <span class="price">฿2,290</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 5 -->
+        <a href="/Gaming Desk2(MN).html" class="product-card">
+          <img src="/IMG/GAMING ACCESSORIES  CHAIRS & DESK/Table/COUGAR/โต๊ะ COUGAR E-DEIMUS 120 RGB 1.jpg"
+            alt="COUGAR E-DEIMUS 120 RGB">
+          <h4 class="product-title">COUGAR E-DEIMUS 120 RGB</h4>
+          <div>
+            <span class="price">฿11,500</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 6 -->
+        <a href="/Keynoard6(MN).html" class="product-card">
+          <img src="/IMG/KEYBOARD/AULA/KEYBOARD (คีย์บอร์ด) AULA MINI60 HE PRO (WHITE) 1.jpg"
+            alt="AULA MINI60 HE PRO (WHITE)">
+          <h4 class="product-title">AULA MINI60 HE PRO (WHITE)</h4>
+          <div>
+            <span class="price">฿1,290</span>
+          </div>
+        </a>
+      </div> <br><br>
+      <div class="brand-container">
+        <div class="brand-row">
+          <a href="#" class="brand-item Anda"><img src="/IMG/Brand/Anda.png" alt="#" width="316px" height="91px"></a>
+          <a href="#" class="brand-item ASUS"><img src="/IMG/Brand/ASUS.png" alt="#" width="316px" height="91px"></a>
+          <a href="#" class="brand-item AULA"><img src="/IMG/Brand/AULA.png" alt="#" width="316px" height="91px"></a>
+          <a href="#" class="brand-item CORSAIR"><img src="/IMG/Brand/CORSAIR.webp" alt="#" width="316px"
+              height="91px"></a>
+          <a href="#" class="brand-item EGA"><img src="/IMG/Brand/EGA.png" alt="#" width="316px" height="91px"></a>
+        </div>
+      </div>
+
+      <div class="brand-row">
+        <a href="#" class="brand-item ERGOPIXEL"><img src="/IMG/Brand/ERGOPIXEL.png" alt="#" width="316px"
+            height="91px"></a>
+        <a href="#" class="brand-item JBL"><img src="/IMG/Brand/JBL.png" alt="#"></a>
+        <a href="#" class="brand-item logitech"><img src="/IMG/Brand/logitech.jpg" alt="#" width="316px"
+            height="91px"></a>
+        <a href="#" class="brand-item Neolution"><img src="/IMG/Brand/Neolution.png" alt="#" width="316px"
+            height="91px"></a>
+        <a href="#" class="brand-item Onikuma"><img src="/IMG/Brand/Onikuma.png" alt="#" width="316px"
+            height="91px"></a>
+      </div>
+
+      <br><br>
+
+      <!-- Product All Section (คงไว้ตามที่คุณมี) -->
+      <div class="product-All">
+        <!-- (การ์ดสินค้าอีกชุด คงไว้เหมือนที่คุณเขียนมา) -->
+        <!-- การ์ดที่ 7 -->
+        <a href="/MOUSE1(MN).html" class="product-card">
+          <img src="/IMG/MOUSE/LOGITECH/MOUSE (เมาส์) LOGITECH G102 LIGHTSYNC (BLACK) 1.jpg"
+            alt="LOGITECH G102 LIGHTSYNC (BLACK)">
+          <h4 class="product-title">LOGITECH G102 LIGHTSYNC (BLACK)</h4>
+          <div>
+            <span class="price">฿550</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 8 -->
+        <a href="/Mouse2(MN).html" class="product-card">
+          <img src="/IMG/MOUSE/RAZER/Razer 1.jpg" alt="MOUSE (เมาส์) RAZER MAMBA ELITE">
+          <h4 class="product-title">MOUSE (เมาส์) RAZER MAMBA ELITE</h4>
+          <div>
+            <span class="price">฿2,590</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 9 -->
+        <a href="/Headset4(MN).html" class="product-card">
+          <img src="/IMG/HEADSET/JBL/JBL QUANTUM 200 (BLACK) 1.jpg" alt="JBL QUANTUM 200 (BLACK)">
+          <h4 class="product-title">JBL QUANTUM 200 (BLACK)</h4>
+          <div>
+            <span class="price">฿1,190</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 10 -->
+        <a href="/Headset1(MN).html" class="product-card">
+          <img src="/IMG/HEADSET/RAZER/RAZER BLACKSHARK V2 X (GREEN) 1.jpg" alt="RAZER BLACKSHARK V2 X (GREEN)">
+          <h4 class="product-title">RAZER BLACKSHARK V2 X (GREEN)</h4>
+          <div>
+            <span class="price">฿1,490</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 11 -->
+        <a href="/seat2(MN).html" class="product-card">
+          <img src="/IMG/GAMING ACCESSORIES  CHAIRS & DESK/seat/EGA/ALBUM_เก้าอี้ EGA TYPE G3 GAMING 1.jpg"
+            alt="EGA TYPE G3 GAMING">
+          <h4 class="product-title">EGA TYPE G3 GAMING</h4>
+          <div>
+            <span class="price">฿7,090</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 12 -->
+        <a href="/seat3(MN).html" class="product-card">
+          <img src="/IMG/GAMING ACCESSORIES  CHAIRS & DESK/seat/COUGAR/ALBUM_เก้าอี้ COUGAR ARGO ONE BLACK-ORANGE 1.jpg"
+            alt="COUGAR ARGO ONE BLACK-ORANGE">
+          <h4 class="product-title">COUGAR ARGO ONE BLACK-ORANGE</h4>
+          <div>
+            <span class="price">฿13,900</span>
+          </div>
+        </a>
+        <!-- การ์ดที่ 13 -->
+        <a href="/Keyboard2(MN).html" class="product-card">
+          <img src="/IMG/KEYBOARD/ONIKUMA/KEYBOARD (คีย์บอร์ด) ONIKUMA HARU LITE BLUESWITC 1.jpg"
+            alt="ONIKUMA HARU LITE BLUESWITC">
+          <h4 class="product-title">ONIKUMA HARU LITE BLUESWITC</h4>
+          <div>
+            <span class="price">฿2,590</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 14 -->
+        <a href="/Headset3(MN).html" class="product-card">
+          <img src="/IMG/HEADSET/Onikuma/ONIKUMA X88 - BLACK 2.jpg" alt="ONIKUMA X88 - BLACK">
+          <h4 class="product-title">ONIKUMA X88 - BLACK</h4>
+          <div>
+            <span class="price">฿690</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 15 -->
+        <a href="/Keyboard4(MN).html" class="product-card">
+          <img src="/IMG/KEYBOARD/LOGITECH/KEYBOARD (คีย์บอร์ด) LOGITECH G213 PRODIGY 1.jpg"
+            alt="LOGITECH TACTILE MECH-DOME">
+          <h4 class="product-title">LOGITECH TACTILE MECH-DOME</h4>
+          <div>
+            <span class="price">฿1,390</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 16 -->
+        <a href="/Keyboard3(MN).html" class="product-card">
+          <img src="/IMG/KEYBOARD/RAZER/KEYBOARD (คีย์บอร์ด) RAZER ORNATA V3 X (BLACK).jpg"
+            alt="RAZER Membrane Switch Connectivity WIRED">
+          <h4 class="product-title">RAZER Membrane Switch Connectivity WIRED</h4>
+          <div>
+            <span class="price">฿2,190</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 17 -->
+        <a href="/Headset5(MN).html" class="product-card">
+          <img src="/IMG/HEADSET/Asus/ASUS ROG FUSION II 500 2.jpg" alt="ASUS ROG FUSION II 500">
+          <h4 class="product-title">ASUS ROG FUSION II 500</h4>
+          <div>
+            <span class="price">฿3,590</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 18 -->
+        <a href="/Keynoard6(MN).html" class="product-card">
+          <img src="/IMG/KEYBOARD/AULA/KEYBOARD (คีย์บอร์ด) AULA MINI60 HE PRO (WHITE) 1.jpg"
+            alt="AULA MINI60 HE PRO (WHITE)">
+          <h4 class="product-title">AULA MINI60 HE PRO (WHITE)</h4>
+          <div>
+            <span class="price">฿1,590</span>
+          </div>
+        </a>
+        <!-- การ์ดที่ 19 -->
+        <a href="/controller2(MN).html" class="product-card">
+          <img src="/IMG/GAMING ACCESSORIES  CHAIRS & DESK/controller/RAZER/RAZER WOLVERINE V3 PRO XBOX 1.jpg"
+            alt="RAZER WOLVERINE controller">
+          <h4 class="product-title">RAZER WOLVERINE controller</h4>
+          <div>
+            <span class="price">฿6,990</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 20 เก้าอี้ -->
+        <a href="/controller4(MN).html" class="product-card">
+          <img
+            src="/IMG/GAMING ACCESSORIES  CHAIRS & DESK/controller/MICROSOFT XBOX/MICROSOFT XBOX CONTROLLER SERIES WLC (BLACK) 1.jpg"
+            alt="XBOX CONTROLLER">
+          <h4 class="product-title">XBOX CONTROLLER</h4>
+          <div>
+            <span class="price">฿1,990</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 21 เก้าอี้-->
+        <a href="/LOGITECH G304 LIGHTSPEED WIRELESS.html" class="product-card">
+          <img src="/IMG/MOUSE/304/LINE_ALBUM_MOUSE (เมาส์) LOGITECH G304 LIGHTSPEED WIRELESS_251007_4.jpg"
+            alt="LOGITECH G304 LIGHTSPEED WIRELESS">
+          <h4 class="product-title">LOGITECH G304 LIGHTSPEED WIRELESS</h4>
+          <div>
+            <span class="price">฿990</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 22 เก้าอี้-->
+        <a href="/seat1(MN).html" class="product-card">
+          <img src="/IMG/GAMING ACCESSORIES  CHAIRS & DESK/seat/ANDA/ALBUM_เก้าอี้ ANDA SEAT PHANTOM 3 SERIES 1.jpg"
+            alt="ANDA SEAT PHANTOM 3 SERIES 1">
+          <h4 class="product-title">ANDA SEAT PHANTOM 3 SERIES 1</h4>
+          <div>
+            <span class="price">฿8,900</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 23 โต๊ะ-->
+        <a href="/Gaming Desk3(MN).html" class="product-card">
+          <img
+            src="/IMG/GAMING ACCESSORIES  CHAIRS & DESK/Table/ERGOPIXEL/โต๊ะERGOPIXEL ALTURA VALORE ADJUSTABLE 1.4M 140X60 1.jpg"
+            alt="ERGOPIXEL ALTURA VALORE ADJUSTABLE">
+          <h4 class="product-title">ERGOPIXEL ALTURA VALORE ADJUSTABLE</h4>
+          <div>
+            <span class="price">฿8,900 </span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 24 เมาส์ -->
+        <a href="/Keyboard5(MN).html" class="product-card">
+          <img src="/IMG/KEYBOARD/NEOLUTION/KEYBOARD (คีย์บอร์ด) NEOLUTION E-SPORT GALACTUS 1.jpg"
+            alt="COUGAR ARGO ONE BLACK-ORANGE">
+          <h4 class="product-title">NEOLUTION E-SPORT GALACTUS</h4>
+          <div>
+            <span class="price">฿790</span>
+          </div>
+        </a>
+
+
+        <!-- การ์ดที่ 25 Game disc -30 -->
+        <a href="/Game Disc1(MN).html" class="product-card">
+          <img src="/IMG/PLAYSTATION/Game/Dragon Ball Sparking Zero .jpg" alt="Dragon Ball Sparking Zero">
+          <h4 class="product-title">Dragon Ball Sparking Zero</h4>
+          <div>
+            <span class="price">฿2,290</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 26 -->
+        <a href="/Game Disc8(MN).html" class="product-card">
+          <img src="/IMG/PLAYSTATION/Game/Final Fantasy 7 Remake Standard.jpg" alt="Final Fantasy 7 Remake Standard">
+          <h4 class="product-title">Final Fantasy 7 Remake Standard</h4>
+          <div>
+            <span class="price">฿1,290</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 27 -->
+        <a href="/Game Disc3(MN).html" class="product-card">
+          <img src="/IMG/PLAYSTATION/Game/Gran Turismo 7 STD.jpg" alt="Gran Turismo 7">
+          <h4 class="product-title">Gran Turismo 7</h4>
+          <div>
+            <span class="price">฿2,290</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 28 -->
+        <a href="/Game Disc4(MN).html" class="product-card">
+          <img src="/IMG/PLAYSTATION/Game/Death Stranding 2 On the Beach.jpg" alt="Death Stranding 2 On the Beach">
+          <h4 class="product-title">Death Stranding 2 On the Beach</h4>
+          <div>
+            <span class="price">฿2,290</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 29 -->
+        <a href="/Game Disc6(MN).html" class="product-card">
+          <img src="/IMG/PLAYSTATION/Game/Ninja Gaiden .jpg" alt="Ninja Gaiden">
+          <h4 class="product-title">Ninja Gaiden 2 </h4>
+          <div>
+            <span class="price">฿1,890</span>
+          </div>
+        </a>
+
+        <!-- การ์ดที่ 30 -->
+        <a href="/Game Disc7(MN).html" class="product-card">
+          <img src="/IMG/PLAYSTATION/Game/God-of-War-Ragnarok-Standard.jpg" alt="God of War Ragnarok Standard">
+          <h4 class="product-title">God of War Ragnarok Standard (ภาษาไทย)</h4>
+          <div>
+            <span class="price">฿2,290</span>
+          </div>
+        </a>
+        <!-- สามารถเติมการ์ดอื่น ๆ ได้ตามเดิม -->
+      </div>
+    </div> <!-- end .content -->
+  </div> <!-- end .container -->
+
+  <br><br>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <!-- คอลัมน์ 1 โลโก้ + คำอธิบาย -->
+      <div class="footer-col">
+        <h2 class="footer-logo">CoreX<span style="color:red;">Shop</span></h2>
+        <p>
+          ถ้าคุณชอบคอมพิวเตอร์ เราคือเพื่อนกัน CoreX Gaming Shop
+          ร้านจำหน่ายอุปกรณ์คอมพิวเตอร์ โน้ตบุ๊ค อุปกรณ์ต่อพ่วง เกมมิ่งเกียร์
+          รับประกันทุกชิ้น พร้อมบริการจัดสเปกคอมพิวเตอร์ตามงบประมาณลูกค้า
+        </p>
+      </div>
+
+      <!-- 🔵 ส่วนติดต่อเรา -->
+      <div class="footer-col">
+        <div class="contact-container">
+          <h2>ติดต่อเรา</h2>
+          <p>เลขที่ 123 หมู่ที่ 1 หน้า CoreX Zone กรุงเทพมหานคร 10110</p>
+          <p>โทรศัพท์: 02-123-4567</p>
+          <p>อีเมล: info@corexshop.com</p>
+
+          <!-- ไอคอนโซเชียล -->
+          <div class="social-links">
+            <a href="https://www.facebook.com" target="_blank" aria-label="facebook">
+              <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+            </a>
+            <a href="https://page.line.me" target="_blank" aria-label="Line">
+              <img src="https://img.icons8.com/color/48/000000/line-me.png" alt="Line" width="50" height="50">
+            </a>
+            <a href="https://www.youtube.com" target="_blank" aria-label="youtube">
+              <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+            </a>
+            <a href="https://www.tiktok.com" target="_blank" aria-label="tiktok">
+              <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok">
+            </a>
+            <a href="https://www.instagram.com" target="_blank" aria-label="instagram">
+              <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- คอลัมน์ 3 บริการลูกค้า -->
+      <div class="footer-col">
+        <h3>บริการลูกค้า</h3>
+        <ul>
+          <li><a href="#">การจัดส่งสินค้า</a></li>
+          <li><a href="#">การรับประกันสินค้า</a></li>
+          <li><a href="#">การยกเลิกการสั่งซื้อสินค้า</a></li>
+          <li><a href="#">การคืนสินค้าและการคืนเงิน</a></li>
+          <li><a href="#">เช็คสถานะการจัดส่ง</a></li>
+        </ul>
+      </div>
+
+      <!-- คอลัมน์ 5 แผนที่ -->
+      <div class="footer-col">
+        <h3>แผนที่</h3>
+        <p>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d785.1521817190825!2d134.54426954136966!3d7.362977574172894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sth!2sth!4v1759750223557!5m2!1sth!2sth"
+            width="450" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </p>
+  </footer>
+
+  <!-- ปุ่ม Scroll To Top -->
+  <button id="scrollTopBtn" title="กลับขึ้นบนสุด">↑</button>
+
+
+
+  <!-- login -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+
+      <div id="login-form">
+        <h2>เข้าสู่ระบบ</h2>
+        <form action="#" method="POST">
+          <div class="input-group">
+            <label for="email">อีเมล</label>
+            <input type="email" id="email" name="email" placeholder="กรอกอีเมล" required>
+          </div>
+          <div class="input-group">
+            <label for="password">รหัสผ่าน</label>
+            <input type="password" id="password" name="password" placeholder="กรอกรหัสผ่าน" required>
+          </div>
+          <!-- ✅ เพิ่มตรงนี้ -->
+          <div class="forgot-password" style="margin-top: 10px; text-align: right;">
+            <a href="#" onclick="alert('ฟีเจอร์ลืมรหัสผ่านยังไม่พร้อมใช้งาน');">ลืมรหัสผ่าน?</a>
+          </div>
+          <button type="submit" class="btn-full">เข้าสู่ระบบ</button>
+        </form>
+        <div class="modal-divider"></div>
+        <div class="link-text">
+          ยังไม่มีบัญชี? <a href="#" onclick="showForm('register')">สมัครสมาชิก</a>
+        </div>
+        <button class="social-login-btn facebook-btn">
+  <img class="btn-icon" src="./IMG/LOGO/Facebook.png" alt="Facebook Logo" width="24" height="24"
+       onerror="this.style.display='none'; this.insertAdjacentHTML('beforebegin','<i class=\'fab fa-facebook\' aria-hidden=\'true\'></i>');">
+  เข้าสู่ระบบด้วย Facebook
+</button>
+
+<button class="social-login-btn google-btn">
+  <img class="btn-icon" src="./IMG/LOGO/google.png" alt="Google Logo" width="24" height="24"
+       onerror="this.style.display='none'; this.insertAdjacentHTML('beforebegin','<i class=\'fab fa-google\' aria-hidden=\'true\'></i>');">
+  เข้าสู่ระบบด้วย Google
+</button>
+      </div>
+
+      <div id="register-form">
+        <h2>สมัครสมาชิก</h2>
+        <form action="#" method="POST">
+          <div class="input-group">
+            <label for="name">ชื่อ-นามสกุล</label>
+            <input type="text" id="name" name="name" placeholder="กรอกชื่อ-นามสกุล" required>
+          </div>
+          <div class="input-group">
+            <label for="email-register">อีเมล</label>
+            <input type="email" id="email-register" name="email" placeholder="กรอกอีเมล" required>
+          </div>
+          <div class="input-group">
+            <label for="password-register">รหัสผ่าน</label>
+            <input type="password" id="password-register" name="password" placeholder="กรอกรหัสผ่าน" required>
+          </div>
+          <div class="input-group">
+            <label for="confirm-password">ยืนยันรหัสผ่าน</label>
+            <input type="password" id="confirm-password" name="confirm-password" placeholder="ยืนยันรหัสผ่าน" required>
+          </div>
+          <button type="submit" class="btn-full">สมัครสมาชิก</button>
+        </form>
+        <div class="modal-divider"></div>
+        <div class="link-text">
+          มีบัญชีอยู่แล้ว? <a href="#" onclick="showForm('login')">เข้าสู่ระบบ</a>
+        </div>
+        <button class="social-login-btn facebook-btn">
+  <img class="btn-icon" src="./IMG/LOGO/Facebook.png" alt="Facebook Logo" width="24" height="24"
+       onerror="this.style.display='none'; this.insertAdjacentHTML('beforebegin','<i class=\'fab fa-facebook\' aria-hidden=\'true\'></i>');">
+  สมัครด้วย Facebook
+</button>
+
+<button class="social-login-btn google-btn">
+  <img class="btn-icon" src="./IMG/LOGO/google.png" alt="Google Logo" width="24" height="24"
+       onerror="this.style.display='none'; this.insertAdjacentHTML('beforebegin','<i class=\'fab fa-google\' aria-hidden=\'true\'></i>');">
+  สมัครด้วย Google
+</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Scripts (คงไว้อย่างเดิม) -->
+  <script>
+    // ตัวอย่าง JS สำหรับ Search bar
+    document.querySelector(".search-bar input").addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        alert("ค้นหา: " + e.target.value);
+      }
+    });
+    // โหลดตะกร้าจาก localStorage
+    let cart = JSON.parse(localStorage.getItem('GamemingCart')) || [];
+
+    function toggleCart() {
+      document.getElementById('cartDropdown').classList.toggle('show');
+    }
+
+    function closeCart() {
+      document.getElementById('cartDropdown').classList.remove('show');
+    }
+
+    function updateCartDisplay() {
+      const cartItems = document.getElementById('cartItems');
+      const cartBadge = document.getElementById('cartBadge');
+      const cartFooter = document.getElementById('cartFooter');
+      const cartTotal = document.getElementById('cartTotal');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartBadge.textContent = totalItems;
+      cartBadge.style.display = totalItems > 0 ? 'flex' : 'none';
+
+      if (cart.length === 0) {
+        // 🧺 กรณีตะกร้าว่าง
+        cartItems.innerHTML = `
+        <div class="empty-cart">
+          <i class="fas fa-shopping-cart"></i>
+          <p>ตะกร้าสินค้าว่างเปล่า</p>
+          <p style="font-size: 14px; color: #999;">เพิ่มสินค้าเพื่อเริ่มซื้อของ</p>
+        </div>
+      `;
+        cartFooter.style.display = 'none';
+      } else {
+        // 🛒 กรณีมีสินค้า
+        cartItems.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-item-details">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">฿${item.price.toLocaleString('en-US')}</div>
+            <div class="cart-item-quantity">
+              <button class="quantity-btn" onclick="changeQuantity(${index}, -1)">-</button>
+              <span>${item.quantity}</span>
+              <button class="quantity-btn" onclick="changeQuantity(${index}, 1)">+</button>
+            </div>
+          </div>
+          <button class="remove-item" onclick="removeFromCart(${index})">&times;</button>
+        </div>
+      `).join('');
+        cartFooter.style.display = 'block';
+      }
+
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      cartTotal.textContent = `฿${totalPrice.toLocaleString('en-US')}`;
+    }
+
+    function changeQuantity(index, delta) {
+      cart[index].quantity += delta;
+      if (cart[index].quantity < 1) cart.splice(index, 1);
+      localStorage.setItem('GamemingCart', JSON.stringify(cart));
+      updateCartDisplay();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('GamemingCart', JSON.stringify(cart));
+      updateCartDisplay();
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('ตะกร้าสินค้าว่าง!');
+        return;
+      }
+
+      // ✅ เก็บข้อมูลสินค้าใน localStorage เพื่อส่งต่อไปหน้า But.html
+      localStorage.setItem('BuyNowItems', JSON.stringify(cart));
+
+      // ✅ ไปหน้า But.html
+      window.location.href = 'But.html';
+    }
+
+
+    // โหลดตะกร้าทันทีเมื่อเข้า Home
+    updateCartDisplay();
+
+
+
+
+    /* ----------------------------------- */
+    /* 1. JavaScript สำหรับ Modal (Pop-up)  */
+    /* ----------------------------------- */
+    const modal = document.getElementById('authModal');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+
+    function openModal(type) {
+      if (modal) {
+        modal.style.display = 'flex';
+        showForm(type);
+      }
+    }
+
+    function closeModal() {
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    }
+
+    function showForm(type) {
+      // แก้ไข: ต้องมี check ก่อนเพื่อป้องกัน error ถ้า element ยังโหลดไม่เสร็จ
+      if (loginForm && registerForm) {
+        if (type === 'login') {
+          loginForm.style.display = 'block';
+          registerForm.style.display = 'none';
+        } else {
+          loginForm.style.display = 'none';
+          registerForm.style.display = 'block';
+        }
+      }
+    }
+
+    // ปิด Modal เมื่อคลิกนอก Modal
+    window.onclick = function (event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    /* ----------------------------------- */
+    /* 2. JavaScript สำหรับ Slider          */
+    /* ----------------------------------- */
+    let currentSlideIndex = 0;
+    const slides = document.querySelector('.slides');
+    const dots = document.querySelectorAll('.dot');
+    const totalSlides = dots.length;
+    const sliderContainer = document.querySelector('.slider-container');
+
+    // ตรวจสอบว่ามี Slider Element อยู่หรือไม่
+    if (slides && totalSlides > 0) {
+
+      // ฟังก์ชันแสดงสไลด์
+      function showSlide(index) {
+        currentSlideIndex = index;
+        // คำนวณความกว้างที่ต้องเลื่อน (ใช้ความกว้างของคอนเทนเนอร์)
+        const slideWidth = sliderContainer.offsetWidth;
+        slides.style.transform = `translateX(-${currentSlideIndex * slideWidth}px)`;
+
+        // อัปเดต Dot Navigation
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlideIndex));
+      }
+
+      // ฟังก์ชันเปลี่ยนสไลด์ (ซ้าย/ขวา)
+      function changeSlide(direction) {
+        currentSlideIndex += direction;
+        if (currentSlideIndex >= totalSlides) {
+          currentSlideIndex = 0;
+        }
+        if (currentSlideIndex < 0) {
+          currentSlideIndex = totalSlides - 1;
+        }
+        showSlide(currentSlideIndex);
+        resetAutoSlide();
+      }
+
+      // ฟังก์ชันสำหรับ Dot Navigation
+      function currentSlide(index) {
+        showSlide(index);
+        resetAutoSlide();
+      }
+
+      // อัตโนมัติ (Auto Slide)
+      let slideInterval;
+      function startAutoSlide() {
+        slideInterval = setInterval(() => changeSlide(1), 3000);
+      }
+      function resetAutoSlide() {
+        clearInterval(slideInterval);
+        startAutoSlide();
+      }
+
+      // เริ่มต้น Slider
+      showSlide(0);
+      startAutoSlide();
+
+      // แก้ไขการแสดงผลเมื่อปรับขนาดหน้าจอ
+      window.addEventListener('resize', () => {
+        showSlide(currentSlideIndex);
+      });
+    }
+
+    // ค้นหา
+    document.getElementById("searchInput").addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        const keyword = e.target.value.trim();
+        if (keyword !== "") {
+          // ✅ ส่งคำค้นไปหน้า search.html?keyword=คำค้นหา
+          window.location.href = `search.html=${encodeURIComponent(keyword)}`;
+        }
+      }
+    });
+  </script>
+
+
+</body>
+
+</html>
